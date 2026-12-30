@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=t4lk
+Comment=Hold Ctrl+` and speak: the text appears where you type
+Exec=@FOLDER@/build/app/t4lk
+Icon=@FOLDER@/data/icons/t4lk-app.svg
+Categories=Utility;
+Terminal=false
+StartupNotify=false

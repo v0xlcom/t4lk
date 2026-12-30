@@ -1,0 +1,11 @@
+build*/
+models/*
+!models/SHA256SUMS
+third_party/
+*.wav
+*.log
+
+# Local notes and machine files stay off GitHub.
+*.md
+!/README.md
+.claude/

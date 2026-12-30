@@ -1,0 +1,31 @@
+diff --git a/src/model_loader.cpp b/src/model_loader.cpp
+index f6037b2..e4dd2e1 100644
+--- a/src/model_loader.cpp
++++ b/src/model_loader.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "model_loader.hpp"
+ #include "common.hpp"
+ #include "bundle.hpp"
+@@ -286,6 +287,15 @@ bool ModelLoader::parse_config(const KvView& kv){
+         s.last_channel_cache_size = kv_i32(kv, "parakeet.streaming.last_channel_cache_size", 0);
+         s.valid_out_len = kv_i32(kv, "parakeet.streaming.valid_out_len", 0);
+         s.drop_extra_pre_encoded = kv_i32(kv, "parakeet.streaming.drop_extra_pre_encoded", 0);
++        // t4lk: choose the look-ahead (0, 1, 3, 6 or 13 frames of 80 ms) at load time, as
++        // NeMo's set_default_att_context_size + setup_streaming_params do.
++        if(const char* e = std::getenv("T4LK_LOOKAHEAD")){
++            const int r = std::atoi(e);
++            cfg_.att_context_right = r;
++            s.chunk_size = {1 + 8 * r, 8 + 8 * r};
++            s.shift_size = s.chunk_size;
++            s.valid_out_len = r + 1;
++        }
+         s.present = true;
+     }
+     cfg_.sample_rate = kv_u32(kv, "parakeet.preprocessor.sample_rate", 16000);
+diff --git a/third_party/ggml b/third_party/ggml
+--- a/third_party/ggml
++++ b/third_party/ggml
+@@ -1 +1 @@
+-Subproject commit e705c5fed490514458bdd2eaddc43bd098fcce9b
++Subproject commit e705c5fed490514458bdd2eaddc43bd098fcce9b-dirty
